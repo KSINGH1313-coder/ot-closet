@@ -1,7 +1,7 @@
 export const siteConfig = {
   brandName: 'OT Closet',
   tagline: 'Curated Care for Mind & Body',
-  therapistName: 'Harmanpreet Kaur Walia',
+  therapistName: 'Dr. Harman Kaur',
   qualification: 'BOT (Neuropsychiatric Rehabilitation) · Amity University, Noida',
   cityAndModel: 'New Delhi · Home Visits & Online (On-Site Soon)',
   availability: 'Flexible Scheduling · By Prior Confirmation',
