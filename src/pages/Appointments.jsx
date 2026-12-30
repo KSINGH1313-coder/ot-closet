@@ -48,6 +48,7 @@ const FORM_OPTIONS = {
       'Dementia Care & Caregiver Support',
       'Psychosocial & Rehabilitation Programme',
       'Counselling & Behavioural Support',
+      'Enquiry about Behaviour Crises',
       'General Adult Rehabilitation Enquiry',
     ],
   },
@@ -70,7 +71,7 @@ export default function Appointments() {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [emailStatus, setEmailStatus] = useState('idle'); // 'idle' | 'sent' | 'fallback'
+  const [emailStatus, setEmailStatus] = useState('idle');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -348,6 +349,12 @@ export default function Appointments() {
                           </option>
                         ))}
                       </select>
+
+                      {formData.service === 'Enquiry about Behaviour Crises' && (
+                        <p className="text-xs text-charcoal-600 bg-cream-100 border border-hairline rounded-lg p-3 mt-2 leading-relaxed">
+                          <strong>Please note:</strong> Website enquiries are reviewed manually and are not monitored for emergencies. If there is an immediate risk to safety, please contact local emergency services or a nearby hospital right away.
+                        </p>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

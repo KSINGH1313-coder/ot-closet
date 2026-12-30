@@ -1,107 +1,120 @@
 import { Link } from 'react-router-dom';
-import { AlertCircle } from 'lucide-react';
 import MotionReveal from '../components/MotionReveal';
-import { adultServiceGroups, adultAreas } from '../data/content';
+import FaqAccordion from '../components/FaqAccordion';
+import { paediatricServices, paediatricAreas, faqItems } from '../data/content';
 
-export default function AdultRehab() {
+export default function PaediatricOT() {
+  const paediatricFaqs = faqItems.filter(
+    (item) => item.category === 'paediatric' || item.category === 'appointments'
+  );
+
   return (
     <div>
       {/* Editorial Header */}
       <section className="bg-cream-100 py-14 md:py-20 border-b border-hairline">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs uppercase tracking-[0.16em] font-semibold text-olive-600 mb-3">
-            Home / Adult Rehabilitation
+            Home / Paediatric OT
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal-900 leading-tight mb-4 max-w-3xl">
-            Adult Rehabilitation &amp; Mental Health Support
+            Paediatric Occupational Therapy
           </h1>
           <p className="text-base text-charcoal-600 leading-relaxed max-w-2xl">
-            Dignified, structured rehabilitation supporting adults in restoring daily routines, workplace participation, cognitive stability, and psychosocial independence.
+            Warm, play-based occupational therapy helping children build sensory comfort, coordinated movement, emotional regulation, and everyday independence across home and school routines.
           </p>
         </div>
       </section>
 
-      {/* Grouped Services */}
+      {/* 6 Core Paediatric Services — Sticky Left + Numbered List */}
       <section className="bg-surface py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {adultServiceGroups.map((group) => (
-            <MotionReveal
-              key={group.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-            >
-              <div className="lg:col-span-4">
-                <p className="text-xs uppercase tracking-[0.14em] font-semibold text-olive-600 mb-2">
-                  {group.eyebrow}
-                </p>
-                <h2 className="font-serif text-2xl font-medium text-charcoal-900 mb-2">
-                  {group.heading}
-                </h2>
-                <p className="text-sm text-charcoal-600 leading-relaxed">{group.subtitle}</p>
-              </div>
-
-              <div className="lg:col-span-8">
-                {group.requiresVerification ? (
-                  <div className="bg-cream-100/80 border border-hairline rounded-2xl p-6 sm:p-7 space-y-5">
-                    <div className="flex items-start gap-3 text-xs text-charcoal-600 bg-white border border-hairline rounded-xl p-4">
-                      <AlertCircle className="w-4 h-4 text-olive-600 shrink-0 mt-0.5" />
-                      <p>
-                        <strong>Pre-Launch Safeguard:</strong> Confirm these services against verified qualifications and legal scope of practice (or remove/reframe as collaborative support) before publishing live.
-                      </p>
-                    </div>
-                    <ul className="divide-y divide-hairline text-sm">
-                      {group.items.map((item) => (
-                        <li key={item.title} className="py-3.5 flex flex-wrap justify-between gap-2">
-                          <span className="font-medium text-charcoal-900">{item.title}</span>
-                          <span className="text-xs text-olive-600">{item.description}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <div className="divide-y divide-hairline border-y border-hairline">
-                    {group.items.map((item) => (
-                      <div key={item.title} className="py-5">
-                        <h3 className="font-serif text-lg text-charcoal-900">{item.title}</h3>
-                        <p className="text-sm text-charcoal-600 mt-1">{item.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <MotionReveal>
+              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-olive-600 mb-3">
+                Paediatric Services
+              </p>
+              <h2 className="font-serif text-3xl font-medium text-charcoal-900 leading-tight mb-4">
+                Structured, child-centred intervention.
+              </h2>
+              <p className="text-sm text-charcoal-600 leading-relaxed mb-6">
+                Every session is tailored to your child&apos;s developmental stage, sensory profile, and family priorities—with practical parent guidance after every stage.
+              </p>
+              <Link
+                to="/appointments?category=paediatric"
+                className="inline-block bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-5 py-3 rounded-lg transition-all hover:-translate-y-0.5"
+              >
+                Enquire for Paediatric OT
+              </Link>
             </MotionReveal>
-          ))}
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-hairline border-y border-hairline">
+            {paediatricServices.map((service, idx) => (
+              <MotionReveal key={service.num} delay={idx * 0.04}>
+                <div className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 rounded-lg transition-all hover:bg-cream-100/50 hover:pl-3">
+                  <span className="sm:col-span-2 font-serif text-olive-600">{service.num}</span>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-serif text-xl font-medium text-charcoal-900 mb-1.5">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              </MotionReveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Areas of Support */}
+      {/* Paediatric Areas of Support */}
       <section className="bg-white border-y border-hairline py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-olive-600 mb-3">
-                Areas of Support
-              </p>
-              <h2 className="font-serif text-3xl font-medium text-charcoal-900 mb-2">
-                Functional &amp; psychosocial rehabilitation areas
-              </h2>
-              <p className="text-sm text-charcoal-600">
-                Support focuses on daily functioning and recovery alongside medical or psychiatric care where indicated.
-              </p>
-            </div>
-            <Link
-              to="/appointments?category=adult"
-              className="bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-6 py-3 rounded-lg transition-all hover:-translate-y-0.5 shrink-0 text-center"
-            >
-              Enquire for Adult Rehab
-            </Link>
-          </div>
+          <MotionReveal className="max-w-2xl mb-10">
+            <p className="text-xs uppercase tracking-[0.16em] font-semibold text-olive-600 mb-3">
+              Areas of Support
+            </p>
+            <h2 className="font-serif text-3xl font-medium text-charcoal-900 mb-3">
+              Children we commonly support
+            </h2>
+            <p className="text-sm text-charcoal-600 leading-relaxed">
+              Paediatric occupational therapy focuses on functional daily participation alongside medical or developmental care—it does not replace formal medical diagnosis.
+            </p>
+          </MotionReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-hairline pt-4">
-            {adultAreas.map((area) => (
-              <div key={area} className="py-4 border-b border-hairline font-serif text-lg text-charcoal-900">
-                {area}
+            {paediatricAreas.map((area) => (
+              <div key={area.title} className="py-5 border-b border-hairline">
+                <h3 className="font-serif text-lg text-charcoal-900">{area.title}</h3>
+                <p className="text-sm text-charcoal-600 mt-1">{area.note}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Paediatric FAQs & CTA */}
+      <section className="bg-cream-100 py-16 md:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <MotionReveal>
+            <p className="text-xs uppercase tracking-[0.16em] font-semibold text-olive-600 mb-2">
+              Parent Questions
+            </p>
+            <h2 className="font-serif text-3xl font-medium text-charcoal-900">
+              Helpful details before your child&apos;s first consultation
+            </h2>
+          </MotionReveal>
+
+          <FaqAccordion items={paediatricFaqs} />
+
+          <div className="text-center pt-4">
+            <Link
+              to="/appointments?category=paediatric"
+              className="inline-block bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5"
+            >
+              Request a Paediatric Consultation
+            </Link>
           </div>
         </div>
       </section>

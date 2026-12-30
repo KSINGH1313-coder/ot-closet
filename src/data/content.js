@@ -3,60 +3,60 @@ export const paediatricServices = [
     num: '01',
     title: 'Paediatric Assessment',
     description:
-      'Functional evaluation of motor skills, sensory responses, play patterns, and daily self-care routines to guide individualised therapy planning.',
+      'Structured evaluation of your child’s fine and gross motor skills, sensory responses, play engagement, and daily self-care milestones to guide a clear therapy plan.',
   },
   {
     num: '02',
     title: 'Sensory Integration',
     description:
-      'Guided sensory activities helping children process touch, movement, sound, and body awareness more comfortably in everyday settings.',
+      'Guided sensory-motor activities helping children process touch, movement, sound, and body awareness more comfortably at home, in play, and at school.',
   },
   {
     num: '03',
     title: 'Play-Based Therapeutic Intervention',
     description:
-      'Using purposeful, engaging play to strengthen attention, turn-taking, problem-solving, and emotional regulation.',
+      'Using purposeful, child-led play to strengthen attention span, turn-taking, social participation, problem-solving, and emotional regulation.',
   },
   {
     num: '04',
     title: 'Motor Planning & Coordination Training',
     description:
-      'Targeted fine-motor and gross-motor support for handwriting readiness, balance, bilateral coordination, and daily functional tasks.',
+      'Targeted support for pencil grip, handwriting readiness, balance, bilateral hand coordination, and everyday tasks like dressing or using utensils.',
   },
   {
     num: '05',
     title: 'Behaviour Management',
     description:
-      'Understanding sensory or functional triggers behind challenging behaviours and equipping parents with calm, consistent everyday strategies.',
+      'Identifying sensory or routine triggers behind meltdowns or challenging behaviours and equipping parents with calm, practical home strategies.',
   },
   {
     num: '06',
     title: 'Case Documentation',
     description:
-      'Clear session notes, goal tracking, and structured progress summaries to support continuity with parents and educators.',
+      'Clear session notes, measurable developmental goals, and structured progress summaries to support continuity with parents and school educators.',
   },
 ];
 
 export const paediatricAreas = [
   {
     title: 'Autism Spectrum Disorder (ASD)',
-    note: 'Sensory comfort, daily routines, and play engagement.',
+    note: 'Sensory comfort, predictable daily routines, play engagement, and self-care skills.',
   },
   {
     title: 'Attention-Deficit/Hyperactivity Disorder (ADHD)',
-    note: 'Task organisation, regulation strategies, and focus routines.',
+    note: 'Task organisation, movement breaks, focus routines, and emotional self-regulation.',
   },
   {
     title: 'Cerebral Palsy',
-    note: 'Functional movement, hand use, and adaptive daily skills.',
+    note: 'Functional hand use, postural stability, adaptive play, and everyday independence.',
   },
   {
     title: 'Developmental Delays',
-    note: 'Age-appropriate motor, play, and self-care milestones.',
+    note: 'Age-appropriate fine-motor, gross-motor, play, and school-readiness milestones.',
   },
   {
     title: 'Traumatic Brain Injury (TBI)',
-    note: 'Gradual functional recovery and school or home reintegration.',
+    note: 'Gradual functional recovery, coordination rebuilding, and home or school reintegration.',
   },
 ];
 
@@ -107,6 +107,11 @@ export const adultServiceGroups = [
         title: 'Substance Use Rehabilitation Support',
         description: 'Routine-based psychosocial rehabilitation and daily life-skills support alongside medical care.',
       },
+      {
+        title: 'Behaviour Crisis Support & Guidance',
+        description:
+          'Structured caregiver guidance, trigger identification, and practical routine strategies for navigating difficult behavioural episodes. (For immediate safety or medical emergencies, please contact local emergency services.)',
+      },
     ],
   },
 ];
@@ -145,9 +150,9 @@ export const faqItems = [
   {
     id: 'faq-4',
     category: 'paediatric',
-    question: 'What happens during an initial assessment?',
+    question: 'What happens during a paediatric assessment?',
     answer:
-      'An initial consultation involves a structured conversation about daily routines, goals, and concerns, alongside age-appropriate observation of movement, play, or functional tasks to recommend a clear next step.',
+      'An initial paediatric consultation involves a calm conversation with parents about daily routines and concerns, alongside age-appropriate observation of play, movement, and sensory responses to recommend a clear next step.',
   },
   {
     id: 'faq-5',
