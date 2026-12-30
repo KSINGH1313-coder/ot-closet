@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Active Palette: Sage & Warm Cream
+     (If you switch to Teal/Bronze or Terracotta later, only update these HEX values) */
+  --color-sage-50: #F1F5F2;
+  --color-sage-100: #DCE6DF;
+  --color-sage-600: #4F6D5A;
+  --color-sage-700: #3E5747;
+
+  --color-cream-100: #F6F2EA;
+  --color-cream-200: #EBE4D6;
+
+  --color-surface: #FAF9F6;
+  --color-charcoal-900: #232825;
+  --color-charcoal-600: #525B55;
+  --color-olive-600: #6E7351;
+  --color-hairline: #E4E2DA;
+
+  --color-success: #3F6A52;
+  --color-error: #B24A3E;
+
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-charcoal-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface);
+  }
+}
+
+/* Delete unused default Vite CSS file if present: src/App.css */
